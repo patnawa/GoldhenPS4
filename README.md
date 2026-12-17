@@ -89,6 +89,8 @@ If the PC page opens but the PS4 cannot connect, confirm both devices are on a r
 4. **Firmware 14.04** — `jb.js` detects 14.04 and hands over to `slopkit/chain_afunix.js` before its own afterglow primitive (only one primitive may be established per page). The launcher injects the chain's query defaults (`h1=1&repl=1&verbose=1&slots=5000000&primattempts=3`) into the URL fragment before the module loads, because `core.js` reads `slots` at import time. `chain_afunix.js` runs a seven-stage pipeline (`stages/01_fire_bh.js` kernel chain and `.text` patches, a safe-exit gate, then the `H4` payload loader from `stages/02_hen_def.js`) and launches the payload on its own thread.
 5. **Payload** — `goldhen_2.4b19.bin` (raw `e9` image). On 14.04, `?payload=hen` selects `hen_1404.bin` instead; the default is always GoldHEN.
 
+**Automatic updates.** Whenever a release changes any cached file, its manifest revision is bumped (and the launcher's baked `MANIFEST_REV` map with it). On the next visit the PS4 browser downloads the new cache in the background and the page reloads itself automatically as soon as it is ready — no manual close/re-open, and an older cached page will not start its old chain once the online manifest is known to be newer. Cache installer pages also return to the host automatically after installation.
+
 ---
 
 ## Reliability and safety features
@@ -111,7 +113,7 @@ If the PC page opens but the PS4 cannot connect, confirm both devices are on a r
 |---|---|---|
 | `python server.py --check` | Every site asset matches its recorded SHA-256 and byte length | 104/104 |
 | `python tools/verify.py` (server running) | Served bytes, MIME types, redirects, query strings, backslash paths, server boundaries, all manifest entries | 104 assets, 111 manifest resources |
-| `node tools/test-host.cjs` | Launcher behavior with a fake DOM/AppCache: cache states, firmware routing, 14.04 query injection, dirty-session guard, front-page firmware list, manifest coverage | 51/51 |
+| `node tools/test-host.cjs` | Launcher behavior with a fake DOM/AppCache: cache states, auto-reload on cache update, baked manifest revisions, firmware routing, 14.04 query injection, dirty-session guard, front-page firmware list, manifest coverage | 54/54 |
 | `node tools/test-offsets.cjs` | Every unguarded offsets key resolves for every firmware a chain is routed to; 14.04 stages and payload exist; shared module specifiers match | 75/75 |
 | `node tools/test-cache-continuity.cjs` | Every file named by the 1.0.7 manifests is still served; legacy payloads still served | 18/18 |
 | `node tools/test-lapse-host.cjs` | 11.50 Lapse entry with inert primitives: failed/empty/short downloads stop before the primitive, errors are visible | 11/11 |

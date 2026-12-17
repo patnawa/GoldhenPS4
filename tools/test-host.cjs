@@ -22,7 +22,9 @@ function run({firmware = '9.00', status = 1, appCache = true, ready = false,
     head: {appendChild: script => scripts.push(script)},
   };
   const historyUrls = [];
-  const location = {replace: url => redirects.push(url), search: '', hash: '', pathname: '/g2all/index.html'};
+  const reloads = [];
+  const location = {replace: url => redirects.push(url), reload: () => reloads.push(true),
+    search: '', hash: '', pathname: '/g2all/index.html'};
   const context = {document, navigator: {userAgent: firmware ? `Mozilla/5.0 (PlayStation 4 ${firmware})` : 'Chrome'},
     location, history: {replaceState: (state, title, url) => historyUrls.push(url)},
     URLSearchParams, setTimeout: fn => fn()};
@@ -39,7 +41,7 @@ function run({firmware = '9.00', status = 1, appCache = true, ready = false,
   }
   vm.createContext(context);
   vm.runInContext(source, context, {timeout: 1000});
-  return {scripts, redirects, message, context, location, historyUrls,
+  return {scripts, redirects, message, context, location, historyUrls, reloads,
     cacheEvent(name, status) { context.applicationCache.status = status;
       for (const callback of cacheListeners[name] || []) callback(); },
     ready() { ready = true; context.msgs = message; document.readyState = 'complete';
@@ -112,10 +114,35 @@ const tests = [
     assert.equal(host.scripts.length, 0);
     assert.match(host.message.textContent, /failed/i);
   }],
-  ...['cached', 'updateready'].map(event => [event + ' requires reopening before launch', () => {
+  ...['cached', 'updateready'].map(event => [event + ' reloads automatically into the new cache', () => {
     const host = run({status: 3}); host.ready(); host.cacheEvent(event, event === 'cached' ? 1 : 4);
-    assert.equal(host.scripts.length, 0); assert.match(host.message.textContent, /re-open/i);
+    assert.equal(host.scripts.length, 0);
+    assert.equal(host.reloads.length, 1);
+    assert.match(host.message.textContent, /Loading New Version/i);
   }]),
+  ['An idle cache that reports updateready reloads automatically', () => {
+    const host = run({status: 1}); host.ready();
+    host.cacheEvent('updateready', 4);
+    assert.equal(host.reloads.length, 1);
+    assert.match(host.message.textContent, /Cache Updated/i);
+  }],
+  ['Launcher baked manifest revisions match every cache manifest', () => {
+    const revs = {};
+    for (const m of ['505', '700', '900', 'css', 'slopkit']) {
+      const text = fs.readFileSync(path.join(__dirname, '../dist/g2all/' + m + '.manifest'), 'utf8');
+      revs[m] = parseInt(/revision (\d+)/.exec(text)[1], 10);
+    }
+    const inner = /var MANIFEST_REV = \{([^}]*)\}/.exec(source)[1];
+    assert.deepEqual(JSON.parse('{' + inner + '}'), revs);
+  }],
+  ['Cache installer pages auto-open index.html once cached or updated', () => {
+    for (const page of ['cache505.html', 'cache700.html', 'cache900.html', 'cachecss.html', 'cacheslopkit.html']) {
+      const text = fs.readFileSync(path.join(__dirname, '../dist/g2all/' + page), 'utf8');
+      assert.ok(text.includes('addEventListener("cached"'), page + ' cached listener');
+      assert.ok(text.includes('addEventListener("updateready"'), page + ' updateready listener');
+      assert.ok(text.includes('location.replace("index.html")'), page + ' returns to index.html');
+    }
+  }],
   ...[['5.05','505/exploit.js'],['5.07','505/exploit.js'],['7.00','700/alert.js'],
     ['8.52','700/alert.js'],['9.00','900/alert.js'],['9.60','900/alert.js'],
     ['10.00','css/main.js'],['11.02','css/main.js'],['11.50','slopkit/chain_lapse.js'],

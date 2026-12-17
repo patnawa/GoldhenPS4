@@ -58,5 +58,30 @@ window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Install
     } catch (eRev) { }
 })();
 </script>
+
+<script>
+(function () {
+    var c = window.applicationCache;
+    var m = document.getElementById("msgs");
+    var navigating = false;
+    function go(msg) {
+        if (navigating) return;
+        navigating = true;
+        try { if (m) m.textContent = msg; } catch (e) { }
+        setTimeout(function () {
+            try { window.location.replace("index.html"); }
+            catch (e2) { try { window.location.href = "index.html"; } catch (e3) { } }
+        }, 800);
+    }
+    if (!c) return;
+    c.addEventListener("cached", function () { go("Cache Installed Successfully. Opening Host..."); }, false);
+    c.addEventListener("updateready", function () { go("Cache Updated. Opening Host..."); }, false);
+    c.addEventListener("noupdate", function () { go("Cache Is Current. Opening Host..."); }, false);
+    c.addEventListener("error", function () {
+        try { if (m) m.textContent = "Cache check failed. Close And Re-Open Your Browser."; } catch (e) { }
+    }, false);
+    if (c.status === 1 || c.status === 4) go("Cache Ready. Opening Host...");
+})();
+</script>
 </body>
 </html>

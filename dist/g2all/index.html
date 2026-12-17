@@ -33,6 +33,54 @@ function onScriptError() {
 
 var hostStarted = false;
 var cacheWaiting = false;
+var autoReloading = false;
+
+/* Bump the matching manifest's revision line in the same edit as any cached
+   file. AppCache only refreshes when the manifest bytes change; the launcher
+   compares these baked revisions with the online manifest and, when they
+   differ (or when AppCache says updateready), reloads itself automatically
+   instead of waiting for the user to close and re-open the browser. */
+var MANIFEST_REV = { "505": 10, "700": 10, "900": 10, "css": 10, "slopkit": 18 };
+
+function manifestInfo(fw) {
+    if (fw == 5.05 || fw == 5.07) return { key: "505", name: "505.manifest", rev: MANIFEST_REV["505"] };
+    if (fw >= 7.00 && fw <= 8.52) return { key: "700", name: "700.manifest", rev: MANIFEST_REV["700"] };
+    if (fw >= 9.00 && fw <= 9.60) return { key: "900", name: "900.manifest", rev: MANIFEST_REV["900"] };
+    if (fw >= 10.00 && fw <= 11.02) return { key: "css", name: "css.manifest", rev: MANIFEST_REV["css"] };
+    if (fw >= 11.50 && fw <= 14.04 && fw != 14.03) return { key: "slopkit", name: "slopkit.manifest", rev: MANIFEST_REV["slopkit"] };
+    return null;
+}
+
+/* Show the reason and reload this page from the (now updated) AppCache. */
+function autoReload(msg) {
+    if (autoReloading) return;
+    autoReloading = true;
+    try { msgs.textContent = msg; } catch (eMsg) { }
+    setTimeout(function () {
+        try { window.location.reload(); }
+        catch (eReload) { try { window.location.href = location.href; } catch (eHref) { } }
+    }, 600);
+}
+
+/* Poll while the browser downloads a newer manifest; reload when it is ready. */
+function watchForUpdate(cache) {
+    if (typeof setInterval !== "function") return;
+    var ticks = 0;
+    var timer = setInterval(function () {
+        ticks++;
+        if (autoReloading) { clearInterval(timer); return; }
+        if (cache.status === 4) {
+            clearInterval(timer);
+            autoReload("Cache Updated. Loading New Version...");
+            return;
+        }
+        if (cache.status === 1 || cache.status === 2 || cache.status === 3) {
+            if (ticks < 30) return;
+        }
+        clearInterval(timer);
+        if (cache.status === 1) autoReload("Updating To The New Version...");
+    }, 1000);
+}
 function startHost() {
 if (hostStarted) return;
 if (!isPS4) {
@@ -51,32 +99,38 @@ if (!isPS4) {
         msgs.textContent = "Offline cache is unavailable. Open this host in the PS4 browser.";
         return;
     }
+    /* Listeners are attached even when the cache is already idle: a console
+       holding an older cache checks the manifest in the background after
+       navigation, and the updateready event reloads straight into the new
+       version. No manual close-and-reopen step. */
+    if (!cacheWaiting) {
+        cacheWaiting = true;
+        cache.addEventListener("noupdate", function () { if (!hostStarted) startHost(); }, false);
+        cache.addEventListener("cached", function () {
+            autoReload("Cache Installed Successfully. Loading New Version...");
+        }, false);
+        cache.addEventListener("updateready", function () {
+            autoReload("Cache Updated. Loading New Version...");
+        }, false);
+        cache.addEventListener("error", function () {
+            // An offline update check may fail while a complete cache stays usable.
+            if (cache.status === 1) { if (!hostStarted) startHost(); }
+            else msgs.textContent = "Cache check failed. Close And Re-Open Your Browser.";
+        }, false);
+        cache.addEventListener("obsolete", function () {
+            msgs.textContent = "Offline cache is obsolete. Clear Browser Data and Re-Install Cache.";
+        }, false);
+    }
     if (cache.status === 2 || cache.status === 3) {
         msgs.textContent = "Checking or updating offline cache... Please Wait";
-        if (!cacheWaiting) {
-            cacheWaiting = true;
-            cache.addEventListener("noupdate", startHost, false);
-            cache.addEventListener("cached", function () {
-                msgs.textContent = "Cache Installed Successfully. Close And Re-Open Your Browser.";
-            }, false);
-            cache.addEventListener("updateready", function () {
-                msgs.textContent = "Cache Updated. Close And Re-Open Your Browser.";
-            }, false);
-            cache.addEventListener("error", function () {
-                // An offline update check may fail while a complete cache stays usable.
-                if (cache.status === 1) startHost();
-                else msgs.textContent = "Cache check failed. Close And Re-Open Your Browser.";
-            }, false);
-            cache.addEventListener("obsolete", function () {
-                msgs.textContent = "Offline cache is obsolete. Clear Browser Data and Re-Install Cache.";
-            }, false);
-        }
+        return;
+    }
+    if (cache.status === 4) {
+        autoReload("Cache Updated. Loading New Version...");
         return;
     }
     if (cache.status !== 0 && cache.status !== 1) {
-        msgs.textContent = cache.status === 4 ?
-            "Cache Updated. Close And Re-Open Your Browser." :
-            "Offline cache is unavailable or obsolete. Clear Browser Data and Re-Install Cache.";
+        msgs.textContent = "Offline cache is unavailable or obsolete. Clear Browser Data and Re-Install Cache.";
         return;
     }
     hostStarted = true;
@@ -97,6 +151,7 @@ if (!isPS4) {
             });
         }
     } else {
+        var finishStart = function () {
         if (fwNum == 5.05 || fwNum == 5.07) {
             var script = document.createElement('script');
             script.src = "505/exploit.js";
@@ -202,6 +257,41 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
+        };
+        var minfo = manifestInfo(fwNum);
+        if (minfo && typeof fetch === "function") {
+            /* Online manifest revision vs the revision baked into this page.
+               If they differ, this page came from an older AppCache: do not
+               run the old chain, let the update finish and reload into it. */
+            msgs.textContent = "Checking for updates... Please Wait";
+            var entryStarted = false;
+            var go = function () {
+                if (entryStarted) return;
+                entryStarted = true;
+                finishStart();
+            };
+            try {
+                fetch(minfo.name + "?cb=" + Date.now()).then(function (r) {
+                    return r.ok ? r.text() : "";
+                }).then(function (t) {
+                    var m = /revision (\d+)/.exec(t || "");
+                    var onlineRev = m ? parseInt(m[1], 10) : null;
+                    if (onlineRev !== null && onlineRev !== minfo.rev) {
+                        var tries = 0;
+                        try { tries = parseInt(sessionStorage.getItem("goldhen-autoreload") || "0", 10) || 0; } catch (eSt) { }
+                        if (tries >= 2) { go(); return; }
+                        try { sessionStorage.setItem("goldhen-autoreload", String(tries + 1)); } catch (eSt2) { }
+                        msgs.textContent = "New version found. Updating cache... Please Wait";
+                        watchForUpdate(cache);
+                        return;
+                    }
+                    try { sessionStorage.removeItem("goldhen-autoreload"); } catch (eSt3) { }
+                    go();
+                }).catch(function () { go(); });
+            } catch (eChk) { go(); }
+        } else {
+            finishStart();
+        }
     }
 }
 }
@@ -229,11 +319,8 @@ if (document.readyState === "loading") {
         var name = null;
         try {
             if (typeof fwNum === "number" && typeof isPS4 !== "undefined" && isPS4) {
-                name = fwNum >= 11.50 && fwNum <= 14.04 && fwNum != 14.03 ? "slopkit.manifest"
-                    : fwNum >= 10.00 && fwNum <= 11.02 ? "css.manifest"
-                    : fwNum >= 9.00 && fwNum <= 9.60 ? "900.manifest"
-                    : fwNum >= 7.00 && fwNum <= 8.52 ? "700.manifest"
-                    : (fwNum === 5.05 || fwNum === 5.07) ? "505.manifest" : null;
+                var info = manifestInfo(fwNum);
+                name = info ? info.name : null;
             }
         } catch (eFw) { }
         return name;
