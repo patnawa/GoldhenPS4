@@ -32,7 +32,7 @@ DEFAULT PORT: 8088. Edit settings.json if needed. The new PC's IP is detected
 at launch; do not reuse the original PC's network address.
 
 Tests passed: isolated installation, bundled runtime with no Python on PATH,
-setup UI initialization, seven Start menu shortcuts, all 92 served asset hashes,
+setup UI initialization, seven Start menu shortcuts, all 104 served asset hashes,
 repeat start, stop, uninstall, and preservation of user files.
 The original user reported PS4 success. Testing on a second physical PC was
 not available. The installer is locally built and is not code-signed.

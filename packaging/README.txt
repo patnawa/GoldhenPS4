@@ -69,7 +69,7 @@ The default port is 8088. If occupied, stop the other host or edit settings.json
 to a free port from 1024 to 65535, restart, and rerun Allow PS4 Network Access if
 you used that option. Each PC has its own address. VPN and multiple network
 adapters may print additional addresses; choose the PS4's local network.
-Check Files validates all 92 assets. Logs are in .runtime. Reinstall if validation
+Check Files validates all 104 assets. Logs are in .runtime. Reinstall if validation
 fails. The server serves a verified in-memory snapshot; restart after file edits.
 
 UNINSTALL

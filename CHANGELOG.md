@@ -13,6 +13,7 @@ Detailed safety reasoning for each change lives in `STABILITY.md`.
 - Front page now states the supported firmware list explicitly up to 14.04 (5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, 14.00, 14.02, 14.04) on the host card and the desktop/root pages; 14.01 and 14.03 are excluded.
 - Shutdown/reboot safety: the success banner on every chain now reads "Now Close The Browser, Then Use The Console." (the exploit page must not be in the foreground at power-off -- the flashing-white shutdown hang), and a 14.04 failure after the kernel stage ran sets the `goldhen-console-dirty` marker so the launcher asks for a power cycle instead of re-patching an already-patched kernel; a clean 14.04 run clears it. The cloned 14.04 chain keeps its SAFE-RELEASE gate (`__SR_SAFE` / `SAFE-TO-DIE` before `H4.go('LAUNCH')`) and its `.text` patch of the blockpool destructor so process exit cannot panic.
 - Validation: launcher 51/51 (adds 14.04 routing + query injection + dirty-session guard + front-page firmware list), Lapse 11/11, offsets coverage 75/75, cache continuity 18/18 (1.0.7 fixtures), server integrity 6/6, `server.py --check` 104/104, verify 104/104 served hashes and 111 manifest resources.
+- Packaging: Windows installer (`GoldHEN-Local-Host-Setup-1.0.8-x64.exe`), portable ZIP and GitHub Pages ZIP built with PyInstaller 6.22.3 and attached to the v1.0.8 release; isolated installer test passed (104/104 served assets, seven shortcuts, start/stop, uninstall preserves user files).
 
 ## 1.0.7 (2026-11-18)
 
