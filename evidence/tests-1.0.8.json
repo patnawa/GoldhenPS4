@@ -1,0 +1,188 @@
+{
+  "release": "1.0.8",
+  "recorded_utc": "2026-12-17T13:56:59+00:00",
+  "git_commit": "5419569",
+  "payload": {
+    "file": "goldhen_2.4b19.bin",
+    "bytes": 324984,
+    "sha256": "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870",
+    "source_archive": "GoldHEN_v2.4b19.7z",
+    "source_archive_sha256": "48ab279744d4cd28ff01c10ef4dc623a35ce7b65b196d6dd77c8470e4f8eb196"
+  },
+  "site": {
+    "assets": 104,
+    "manifest_resources": 111,
+    "manifests_revision": {
+      "505": 10,
+      "700": 10,
+      "900": 10,
+      "css": 10,
+      "slopkit": 18
+    },
+    "launcher_manifest_rev_map_checked_by": "tools/test-host.cjs",
+    "entry_scripts": {
+      "13.02-14.02": "slopkit/jb.js?v=22 (afterglow)",
+      "14.04": "slopkit/jb.js?v=22 -> slopkit/chain_afunix.js?v=1 + slopkit/stages/01_fire_bh.js + 02_hen_def.js"
+    },
+    "auto_update": "updateready/cached auto-reload + baked MANIFEST_REV vs online manifest gate"
+  },
+  "suites": [
+    {
+      "name": "server_integrity_check",
+      "command": [
+        "C:\\Users\\Sigma\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "server.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.08,
+      "summary": "OK: verified 104 site files, including the GoldHEN payload.",
+      "pass_lines": 0,
+      "fail_lines": 0,
+      "ok_lines": 0,
+      "failures": []
+    },
+    {
+      "name": "launcher_tests",
+      "command": [
+        "node",
+        "tools/test-host.cjs"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.07,
+      "summary": "54/54 passed; console scripts were not executed.",
+      "pass_lines": 54,
+      "fail_lines": 0,
+      "ok_lines": 0,
+      "failures": []
+    },
+    {
+      "name": "offsets_coverage",
+      "command": [
+        "node",
+        "tools/test-offsets.cjs"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.05,
+      "summary": "75 checks, 0 failed.",
+      "pass_lines": 75,
+      "fail_lines": 0,
+      "ok_lines": 0,
+      "failures": []
+    },
+    {
+      "name": "cache_continuity",
+      "command": [
+        "node",
+        "tools/test-cache-continuity.cjs"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.03,
+      "summary": "18 checks, 0 failed.",
+      "pass_lines": 18,
+      "fail_lines": 0,
+      "ok_lines": 0,
+      "failures": []
+    },
+    {
+      "name": "lapse_entry_tests",
+      "command": [
+        "node",
+        "tools/test-lapse-host.cjs"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.05,
+      "summary": "11/11 passed; console primitives were stubbed.",
+      "pass_lines": 11,
+      "fail_lines": 0,
+      "ok_lines": 0,
+      "failures": []
+    },
+    {
+      "name": "server_unit_tests",
+      "command": [
+        "C:\\Users\\Sigma\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "tools/test-server.py"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.61,
+      "summary": "OK",
+      "pass_lines": 0,
+      "fail_lines": 0,
+      "ok_lines": 0,
+      "failures": []
+    },
+    {
+      "name": "windows_launcher_tests",
+      "command": [
+        "C:\\Users\\Sigma\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "tools/test-launchers.py"
+      ],
+      "exit_code": 0,
+      "duration_s": 5.97,
+      "summary": "PASS exited process record is cleared",
+      "pass_lines": 6,
+      "fail_lines": 0,
+      "ok_lines": 0,
+      "failures": []
+    },
+    {
+      "name": "http_verify_local",
+      "command": [
+        "python tools/verify.py",
+        "http://127.0.0.1:18093/"
+      ],
+      "exit_code": 0,
+      "duration_s": 20.34,
+      "summary": "assets_verified=104 manifest_resources=111",
+      "result": {
+        "verified_utc": "2026-12-17T13:57:37.313133+00:00",
+        "base_url": "http://127.0.0.1:18095/",
+        "assets_verified": 104,
+        "manifest_resources": {
+          "505.manifest": 5,
+          "700.manifest": 31,
+          "900.manifest": 26,
+          "css.manifest": 17,
+          "slopkit.manifest": 32
+        },
+        "root_redirect": "passed",
+        "mime_types": "passed",
+        "head": "passed",
+        "query_strings": "passed",
+        "backslash_paths": "passed",
+        "server_boundaries": "passed",
+        "console_execution": "not tested; requires PS4 hardware"
+      }
+    },
+    {
+      "name": "windows_installer_isolated",
+      "command": [
+        "python packaging/test-package.py"
+      ],
+      "exit_code": 0,
+      "result": {
+        "offline_install_without_python_on_path": "passed",
+        "installed_apps_registration": "passed",
+        "start_menu_shortcuts": 7,
+        "packaged_asset_check": "OK: verified 104 site files, including the GoldHEN payload.",
+        "served_assets_verified": 104,
+        "duplicate_start_reuses_same_process": "passed",
+        "stop_host": "passed",
+        "uninstall_and_preserve_user_files": "passed",
+        "firewall_rule_execution": "not run; opt-in helper syntax checked only",
+        "other_computer_execution": "not available; isolated install tested on this PC"
+      },
+      "summary": "isolated install/start/verify/uninstall passed"
+    }
+  ],
+  "live_site": {
+    "checked_utc": "2026-12-17T13:56:59+00:00",
+    "base_url": "https://patnawa.github.io/GoldhenPS4/g2all/",
+    "files_checked": 105,
+    "files_matched_sha256": 105,
+    "mismatched": [],
+    "errors": []
+  },
+  "hardware_tests": "not run; requires physical PS4"
+}
