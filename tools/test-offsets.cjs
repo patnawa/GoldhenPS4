@@ -15,21 +15,30 @@ const SLOPKIT = path.join(__dirname, '../dist/g2all/slopkit');
 const ROUTES = {
   'chain_lapse.js': ['11.50', '11.52', '12.00', '12.02'],
   'chain_poops.js': ['12.50', '12.52', '13.00'],
-  'jb.js': ['13.02', '13.04', '13.50', '13.52', '14.00', '14.02'],
+  'jb.js': ['13.02', '13.04', '13.50', '13.52', '14.00', '14.02', '14.04'],
+  'chain_afunix.js': ['14.04'],
+  'stages/02_hen_def.js': ['14.04'],
 };
 
 // jb.js with afterglow is the 14.x path: the kernel stage lives in afterglow,
 // so the legacy kernel keys are deliberately undefined there.
-const AFTERGLOW_FW = new Set(['14.00', '14.02']);
+const AFTERGLOW_FW = new Set(['14.00', '14.02', '14.04']);
 const AFTERGLOW_GUARDED = /^k_(idt_rsvd|oid|arg1|prison0|rootvnode|sysent|jmp_rsi|kl_lock|evf_cv|stubs|pthread_create)/;
 
 // kpatch has an explicit `|| fw + '.bin'` fallback in every chain, so a base
 // entry may legitimately omit it.
-const ALWAYS_OPTIONAL = new Set(['kpatch']);
+// k_smp_flag is absent from the 14.04 row on purpose: chain_afunix's
+// pauseStaticGate() treats it as optional (>= 0 guarded, else "unsupported-
+// firmware"). 'addr' is a local shadow variable (const off = u512Opt(...))
+// in chain_afunix.js, not a ps4_offsets key.
+const ALWAYS_OPTIONAL = new Set(['kpatch', 'k_smp_flag', 'addr']);
 
 // The firmware jb.js advertises a real afterglow stage for (its SUPPORTED list).
 // 14.01 is routed by the launcher but has no stage, so jb.js must refuse it.
 const MUST_REFUSE = ['14.01'];
+// 14.04 is entered by jb.js before its afterglow SUPPORTED gate: it routes to
+// the afunix chain cloned from mansoor0x's host.
+const AFUNIX = new Set(['14.04']);
 
 let failures = 0;
 let checks = 0;
@@ -83,6 +92,14 @@ const fatalKeys = new Map();
     const blob = (off && off.kpatch) || fw.replace('.', '') + '.bin';
     report(fw + ' patch blob on disk (' + blob + ')', fs.existsSync(path.join(SLOPKIT, 'patches', blob)));
   }
+  // 14.04 carries its own stage files instead of a patch blob (kpatch: null).
+  {
+    const { off } = mod.offsetsFor('Mozilla/5.0 (PlayStation 4 14.04)');
+    report('14.04 kpatch is null (afunix stages, not a blob)', !!off && off.kpatch === null);
+    for (const st of ['01_fire_bh.js', '02_hen_def.js']) {
+      report('14.04 stage on disk (' + st + ')', fs.existsSync(path.join(SLOPKIT, 'stages', st)));
+    }
+  }
 
   // 14.01 is routed but has no afterglow stage: jb.js must refuse before the kernel.
   const jb = fs.readFileSync(path.join(SLOPKIT, 'jb.js'), 'utf8');
@@ -94,8 +111,8 @@ const fatalKeys = new Map();
   // Every firmware the launcher routes to jb.js is either supported or must-refuse.
   for (const fw of ROUTES['jb.js']) {
     const supported = /const SUPPORTED = \[([^\]]*)\]/.exec(jb)[1];
-    report(fw + ' is supported or explicitly refused by jb.js',
-      supported.includes('"' + fw + '"') || MUST_REFUSE.includes(fw));
+    report(fw + ' is supported, afunix-routed or explicitly refused by jb.js',
+      supported.includes('"' + fw + '"') || MUST_REFUSE.includes(fw) || AFUNIX.has(fw));
   }
 
   // jb.js must import the afterglow stage by an existing, cached path.
@@ -107,6 +124,26 @@ const fatalKeys = new Map();
     const ag = fs.readFileSync(path.join(SLOPKIT, 'afterglow.js'), 'utf8');
     report('afterglow patch path matches the served layout', /"slopkit\/patches\/" \+ fwBin/.test(ag));
   }
+  // jb.js must hand 14.04 to the afunix chain before its afterglow primitive.
+  const afImport = /import\(\s*["']\.\/(chain_afunix\.js)\?v=1["']\s*\)/.exec(jb);
+  report('jb.js imports ./chain_afunix.js?v=1 dynamically', !!afImport);
+  report('chain_afunix.js exists on disk', fs.existsSync(path.join(SLOPKIT, 'chain_afunix.js')));
+  const afSrc = fs.existsSync(path.join(SLOPKIT, 'chain_afunix.js'))
+    ? fs.readFileSync(path.join(SLOPKIT, 'chain_afunix.js'), 'utf8') : '';
+  for (const st of ['slopkit/stages/01_fire_bh.js', 'slopkit/stages/02_hen_def.js']) {
+    report('chain_afunix loads ' + st, afSrc.includes('"' + st + '"'));
+  }
+  report('chain_afunix shares jb.js core.js specifier', afSrc.includes('from "./core.js?v=10"'));
+  report('chain_afunix shares jb.js ps4_offsets specifier', afSrc.includes('from "./ps4_offsets.js?v=5"'));
+  const stage2 = fs.existsSync(path.join(SLOPKIT, 'stages/02_hen_def.js'))
+    ? fs.readFileSync(path.join(SLOPKIT, 'stages/02_hen_def.js'), 'utf8') : '';
+  report('14.04 enabler loader points at the served payload',
+    stage2.includes('url: "goldhen_2.4b19.bin"')
+    && fs.existsSync(path.join(__dirname, '../dist/g2all/goldhen_2.4b19.bin')));
+  {
+    const { off } = mod.offsetsFor('Mozilla/5.0 (PlayStation 4 14.04)');
+    report("14.04 row aliases 14.00 for the chain fwk gates", !!off && off.alias_of === "14.00");
+  }
   // Launcher ceiling must equal the newest firmware jb.js has a stage for.
   const index = fs.readFileSync(path.join(__dirname, '../dist/g2all/index.html'), 'utf8');
   const maxSupported = ROUTES['jb.js'].slice(-1)[0];
@@ -115,7 +152,7 @@ const fatalKeys = new Map();
 
   // The manifest has to cache everything the 14.x path imports.
   const manifest = fs.readFileSync(path.join(__dirname, '../dist/g2all/slopkit.manifest'), 'utf8');
-  for (const need of ['slopkit\\afterglow.js', 'slopkit\\int64.js']) {
+  for (const need of ['slopkit\\afterglow.js', 'slopkit\\int64.js', 'slopkit\\chain_afunix.js?v=1', 'slopkit\\stages\\01_fire_bh.js', 'slopkit\\stages\\02_hen_def.js']) {
     report('slopkit.manifest caches ' + need.replace('\\', '/'), manifest.includes(need));
   }
 

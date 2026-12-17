@@ -1,20 +1,23 @@
 CACHE MANIFEST 
-# GoldHEN v2.4b18.14 payload - revision 15 - 2026-11-18
+# GoldHEN v2.4b19 payload - revision 17 - 2026-12-17
 
 CACHE:
 ../img.jpg
 ../style.css
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.bin
+hen_1404.bin
 index.html
 slopkit\afterglow.js
 slopkit\chain_lapse.js
+slopkit\chain_afunix.js?v=1
+slopkit\chain_afunix.js
 slopkit\chain_poops.js
 slopkit\core.js?v=10
 slopkit\core.js
 slopkit\int64.js
-slopkit\jb.js?v=21
+slopkit\jb.js?v=22
 slopkit\mem.js
-slopkit\ps4_offsets.js?v=4
+slopkit\ps4_offsets.js?v=5
 slopkit\ps4_offsets.js
 slopkit\rpc_worker.js
 slopkit\patches\1150.bin
@@ -29,6 +32,9 @@ slopkit\patches\1350.bin
 slopkit\patches\1352.bin
 slopkit\patches\1400.bin
 slopkit\patches\1402.bin
+
+slopkit\stages\01_fire_bh.js
+slopkit\stages\02_hen_def.js
 
 NETWORK:
 *

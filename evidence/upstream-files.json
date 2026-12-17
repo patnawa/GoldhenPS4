@@ -523,6 +523,22 @@
       "replaces": "g2all/goldhen_2.4b18.13.bin (297496 bytes, sha256 39452f5e1c305ac9efcb4745eef7958b4db8c6d85299529f08700970b009ea4d), earlier g2all/goldhen_2.4b18.12.bin (293120 bytes, sha256 df3f27c1b35bc7c40e3a08caab948930914dc7d0301a73b68945cf6ffe40ea12, gamerhack.github.io/g2all)"
     },
     {
+      "path": "g2all/goldhen_2.4b19.bin",
+      "bytes": 324984,
+      "sha256": "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870",
+      "git_blob_sha": null,
+      "source_url": "https://github.com/GoldHEN/GoldHEN/releases/tag/2.4b19",
+      "note": "GoldHEN v2.4b19 payload, extracted unchanged from GoldHEN_v2.4b19.7z at the repository root (goldhen.bin); byte-identical to mansoor0x p1 bin/goldhen_1404.bin"
+    },
+    {
+      "path": "g2all/hen_1404.bin",
+      "bytes": 574464,
+      "sha256": "15bcd0bb546e2164e2640bcded2fa8835d4f769b5043288c9636bc7ec37210fe",
+      "git_blob_sha": null,
+      "source_url": "https://mansoor0x.github.io/p1/bin/hen_1404.bin",
+      "note": "HEN payload for FW 14.04 (saudid0s/1404hen build), ?payload=hen on the 14.04 chain; cloned from the mansoor0x p1 host"
+    },
+    {
       "path": "g2all/index.html",
       "bytes": 4119,
       "sha256": "497511a39c071068b028383c814a2b9d0b340bd1ed5a66233cd9091b9d32e0bb",
@@ -542,6 +558,14 @@
       "sha256": "d366e69ece700ed5a72a5bcae7f21a9904100ec8aab8227009c8eb4a0b2bb283",
       "git_blob_sha": null,
       "source_url": "https://gamerhack.github.io/g2all/slopkit/afterglow.js"
+    },
+    {
+      "path": "g2all/slopkit/chain_afunix.js",
+      "bytes": 1253008,
+      "sha256": "b72e1cb0488395329d38bb5a4c1db320b2ff27fe0314ce8d88fdf0dfee6e509a",
+      "git_blob_sha": null,
+      "source_url": "https://mansoor0x.github.io/p1/js/chain_afunix.js",
+      "note": "FW 14.04 afunix chain (saudid0s/1404hen), cloned from the mansoor0x p1 host"
     },
     {
       "path": "g2all/slopkit/chain_lapse.js",
@@ -682,6 +706,22 @@
       "sha256": "483925eafec03037596a71b95f046ba0ed1ab9018300ffd5ff718e2ce8c181dd",
       "git_blob_sha": "6c2f6fb91fa36cb3c05d7fe2f712cc552a6e7305",
       "source_url": "https://gamerhack.github.io/g2all/slopkit/rpc_worker.js"
+    },
+    {
+      "path": "g2all/slopkit/stages/01_fire_bh.js",
+      "bytes": 238413,
+      "sha256": "62d841ff13a044ca6d2e41639c02602f7369f1db662bb290b95fe348d3834427",
+      "git_blob_sha": null,
+      "source_url": "https://mansoor0x.github.io/p1/js/stages/01_fire_bh.js",
+      "note": "FW 14.04 kernel stage 1, cloned from the mansoor0x p1 host"
+    },
+    {
+      "path": "g2all/slopkit/stages/02_hen_def.js",
+      "bytes": 13561,
+      "sha256": "37c1e65952a64f509abc99df9cf3c10ccf3cad65b6a6cc4ea5bf55ebefe0ecfb",
+      "git_blob_sha": null,
+      "source_url": "https://mansoor0x.github.io/p1/js/stages/02_hen_def.js",
+      "note": "FW 14.04 enabler loader, cloned from the mansoor0x p1 host"
     },
     {
       "path": "img.jpg",

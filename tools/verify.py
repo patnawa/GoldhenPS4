@@ -58,7 +58,7 @@ def main():
         manifests[manifest.name] = len(entries)
     assert get('')[3].endswith('/g2all/'), 'Root redirect'
     assert get('g2all/index.html', 'HEAD')[2] == b'', 'HEAD response'
-    assert get('g2all/slopkit/jb.js?v=19')[2] == (ROOT / 'dist/g2all/slopkit/jb.js').read_bytes()
+    assert get('g2all/slopkit/jb.js?v=22')[2] == (ROOT / 'dist/g2all/slopkit/jb.js').read_bytes()
     assert get('g2all/700%5Calert.js')[2] == (ROOT / 'dist/g2all/700/alert.js').read_bytes()
     expected_errors = {'server.py': 404, 'evidence/upstream-files.json': 404,
                        'g2all/700/': 404, '%2e%2e/server.py': 403}

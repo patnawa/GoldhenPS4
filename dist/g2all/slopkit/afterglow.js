@@ -2402,7 +2402,7 @@ async function attempt(ctx, opts) {
       : "the handles are NOT defused -- do not let this page close");
 
   /* Default GoldHEN only. Binary sits next to index.html. */
-  const want = (ctx.params && ctx.params.get("payload")) || "goldhen_2.4b18.14.bin";
+  const want = (ctx.params && ctx.params.get("payload")) || "goldhen_2.4b19.bin";
   const mode = (ctx.params && ctx.params.get("mode")) || "goldhen";
   if (want !== "0" && want !== "") {
     iface.payload = (mode === "goldhen")

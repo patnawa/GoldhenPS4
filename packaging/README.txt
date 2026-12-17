@@ -1,8 +1,14 @@
-GoldHEN Local Host 1.0.7 - Windows 10/11 x64
+GoldHEN Local Host 1.0.8 - Windows 10/11 x64
 
 ONLINE WEBSITE
 https://patnawa.github.io/GoldhenPS4/g2all/
 The path is case-sensitive: use GoldhenPS4 exactly as shown.
+
+Version 1.0.8 updates the bundled payload to GoldHEN v2.4b19 (adds firmware
+14.04 and 6.00-6.70 support, Plugin Manager, Quick Menu entry, Auto GoToHome,
+TeeKay87 cheats net source) and adds firmware 14.04: a new afunix chain derived
+from the mansoor0x p1 host (saudid0s/1404hen) with its own two stages, routed by
+the launcher with the chain query defaults. 14.03 still stops as unsupported.
 
 Version 1.0.7 syncs the bundled web loader with upstream GamerHack's current
 build: jb.js hands the kernel stage to afterglow.js (APM use-after-free, its
@@ -26,7 +32,7 @@ shutdown hang reported on PS4 Pro). The host also records the console's own
 diagnostic posts in .runtime\console-diag.log.
 
 INSTALL
-Run GoldHEN-Local-Host-Setup-1.0.7-x64.exe. Choose a writable installation folder
+Run GoldHEN-Local-Host-Setup-1.0.8-x64.exe. Choose a writable installation folder
 and click Install. Everything is bundled: no Python installation, internet
 download, or development tools are needed. It installs for your Windows user
 with Start menu shortcuts and an optional desktop shortcut.
@@ -75,8 +81,8 @@ edition can be removed by stopping it and deleting its extracted folder after
 removing its firewall rule.
 
 CONTENTS / PROVENANCE
-GoldHEN v2.4b18.14 payload (official beta line, replacing the original site
-copy v2.4b18.12; source archive GoldHEN_v2.4b18.14.7z) and the same console
+GoldHEN v2.4b19 payload (official beta line; source archive GoldHEN_v2.4b19.7z)
+and the FW 14.04 afunix chain, stages and HEN payload and the same console
 scripts as the working host.
 Preventive cache/launcher checks, startup integrity verification, Python runtime,
 source, source notices and original author credits are included. Third-party

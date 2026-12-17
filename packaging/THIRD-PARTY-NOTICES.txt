@@ -1,4 +1,4 @@
-GoldHEN Local Host 1.0.7
+GoldHEN Local Host 1.0.8
 
 This package preserves the authorship notices in the downloaded site files.
 The local host wrapper and installer do not claim authorship of GoldHEN, PSFree,
@@ -8,8 +8,10 @@ Site: https://gamerhack.github.io/g2all/
 Repository: https://github.com/GamerHack/GamerHack.github.io
 Snapshot: 23c946a7f85f1338ea2b78163e72e0ce9bc82b68
 GoldHEN: https://github.com/GoldHEN/GoldHEN
-GoldHEN payload included: goldhen_2.4b18.14.bin (298776 bytes, official v2.4b18.14 beta;
-replaces the original site copy goldhen_2.4b18.12.bin, still available upstream)
+GoldHEN payload included: goldhen_2.4b19.bin (324984 bytes, official v2.4b19 beta).
+FW 14.04 chain/stages/HEN payload cloned from https://mansoor0x.github.io/p1/
+(saudid0s/1404hen): slopkit/chain_afunix.js, slopkit/stages/01_fire_bh.js,
+slopkit/stages/02_hen_def.js, hen_1404.bin.
 
 Source and notices remain in dist/ and source/. The original upstream hash
 inventory and six local launcher/manifest changes are recorded in evidence/.

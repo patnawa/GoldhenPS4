@@ -13,7 +13,7 @@ import winreg
 import zipfile
 
 APP = 'GoldHENLocalHost'
-VERSION = '1.0.7'
+VERSION = '1.0.8'
 REGISTRY = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\GoldHENLocalHost'
 RESOURCE = Path(__file__).resolve().parent
 

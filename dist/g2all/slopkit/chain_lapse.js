@@ -1,7 +1,7 @@
 import { establishPrimitive } from "./core.js";
 import { installWindowP } from "./mem.js";
 import { int64 } from "./int64.js";
-import { offsetsFor } from "./ps4_offsets.js?v=4";
+import { offsetsFor } from "./ps4_offsets.js?v=5";
 
 function ensureHostConsole() {
     var out = document.getElementById("out");
@@ -39,7 +39,7 @@ function hostOk() {
         // The exploit page must not sit in the foreground at power-off: the
         // system then kills WebKit mid-shutdown, which is the flashing-white
         // hang users see on PS4 Pro (GoldHEN issues #187/#175 pattern).
-        m.innerHTML = "GoldHEN v2.4b18.14 Loaded ... "
+        m.innerHTML = "GoldHEN v2.4b19 Loaded ... "
             + "Now Close The Browser, Then Use The Console.";
     }
 }
@@ -80,7 +80,7 @@ async function fetchRequiredAsset(url) {
 // Expected exact sizes of the kernel patch blobs and the GoldHEN payload. A
 // truncated download must stop BEFORE any kernel stage, never after.
 const EXPECTED_BLOB_BYTES = {
-    "goldhen_2.4b18.14.bin": 298776,
+    "goldhen_2.4b19.bin": 324984,
     "1150.bin": 632, "1200.bin": 632, "1250.bin": 314,
     "1300.bin": 314, "1302.bin": 632, "1350.bin": 632, "1352.bin": 632,
     "1202.bin": 641, "1252.bin": 641, "1304.bin": 641, "1400.bin": 641, "1402.bin": 641
@@ -357,8 +357,8 @@ function makeRpc(worker) {
             : (kpatchName ? "NOT LOADED (" + kpatchName + ") -- stage 9 will not run"
                           : "no firmware key, so no blob name -- stage 9 will not run"));
 
-        const payload = await fetchRequiredAsset("goldhen_2.4b18.14.bin");
-        requireBlobSize("goldhen_2.4b18.14.bin", payload);
+        const payload = await fetchRequiredAsset("goldhen_2.4b19.bin");
+        requireBlobSize("goldhen_2.4b19.bin", payload);
         mark("PAYLOAD-BLOB", payload
             ? "bytes=" + payload.length + " head=" + hexBytes(payload.subarray(0, 12))
                 + (payload[0] === 0xe9 ? " entry=e9-jmp-rel32"

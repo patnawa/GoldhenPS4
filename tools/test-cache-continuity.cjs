@@ -43,7 +43,7 @@ for (const version of fs.readdirSync(FIXTURES).sort()) {
 
 // The payload a console has cached is also the one its manifest names; keep the
 // previous payload on disk until a release that no longer needs the hop.
-for (const bin of ['goldhen_2.4b18.13.bin', 'goldhen_2.4b18.14.bin']) {
+for (const bin of ['goldhen_2.4b18.13.bin', 'goldhen_2.4b18.14.bin', 'goldhen_2.4b19.bin']) {
   report(bin + ' served', fs.existsSync(path.join(DIST, bin)));
 }
 

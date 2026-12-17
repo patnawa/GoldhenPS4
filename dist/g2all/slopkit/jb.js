@@ -1,7 +1,7 @@
 import { establishPrimitive } from "./core.js?v=10";
 import { installWindowP, pairStatus } from "./mem.js";
 import { int64 } from "./int64.js";
-import { offsetsFor, PS4 } from "./ps4_offsets.js?v=4";
+import { offsetsFor, PS4 } from "./ps4_offsets.js?v=5";
 
 function ensureHostConsole() {
   var hide =
@@ -32,7 +32,7 @@ const params = new URLSearchParams(location.search);
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+  if (m) m.innerHTML = "GoldHEN v2.4b19 Loaded ...";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
@@ -394,7 +394,7 @@ let mainMf = null,
   // Defaults: afterglow + GoldHEN only.
   if (!params.get("afterglow")) params.set("afterglow", "1");
   if (!params.get("mode")) params.set("mode", "goldhen");
-  if (!params.get("payload")) params.set("payload", "goldhen_2.4b18.14.bin");
+  if (!params.get("payload")) params.set("payload", "goldhen_2.4b19.bin");
   let p = null;
 
   try {
@@ -463,6 +463,53 @@ let mainMf = null,
       return;
     }
     const fwKey = key || "unknown";
+
+    /* FW 14.04 has its own kernel stage, cloned from the mansoor0x p1 host
+       (chain_afunix.js + stages/01_fire_bh.js + stages/02_hen_def.js, from
+       saudid0s/1404hen). That chain establishes its own WebKit primitive and
+       carries its own patch set and enabler loader, and core.js allows only
+       one primitive per page -- so it is entered HERE, before the afterglow
+       primitive below. Its query defaults (h1/repl/slots/primattempts) are
+       injected the same way the reference host's load.html does it. */
+    if (fwKey === "14.04") {
+      const q1404 = new URLSearchParams(location.search || location.hash.slice(1));
+      q1404.delete("webhook");
+      q1404.delete("webhook_ck");
+      if (!q1404.has("h1")) q1404.set("h1", "1");
+      if (!q1404.has("repl")) q1404.set("repl", "1");
+      if (!q1404.has("verbose")) q1404.set("verbose", "1");
+      if (!q1404.has("slots")) q1404.set("slots", "5000000");
+      if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
+      if (!q1404.has("payload")) q1404.set("payload", "goldhen");
+      const qs1404 = q1404.toString();
+      window.__gr1404Query = qs1404;
+      window.selectedPayload = q1404.get("payload") === "hen" ? "hen" : "goldhen";
+      try {
+        history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + qs1404);
+      } catch (e) {}
+      if (typeof window.__cleanBar !== "function") {
+        window.__cleanBar = function () {
+          try { history.replaceState(null, "", "index.html"); } catch (e) {}
+        };
+      }
+      window.__finishUI = function (ok) {
+        finishUI(!!ok, true);
+        if (ok) {
+          try { sessionStorage.setItem(SESSION_DONE_KEY, "1"); } catch (e) {}
+        }
+        try { history.replaceState(null, "", "index.html"); } catch (e) {}
+      };
+      endWatchdog();
+      state("running the 14.04 (afunix) stage...", "warn");
+      mark("STAGE", "fw=14.04 kernel stage=afunix -- chain_afunix.js + stages/01_fire_bh.js, 02_hen_def.js");
+      try {
+        await import("./chain_afunix.js?v=1");
+      } catch (afunixErr) {
+        mark("STAGE-THREW", (afunixErr && afunixErr.message) || String(afunixErr));
+        window.__finishUI(false);
+      }
+      return;
+    }
 
     /* afterglow carries one kernel stage per firmware, and nothing below
        re-checks the key. On a firmware it has no stage for, the chain would
@@ -606,7 +653,7 @@ let mainMf = null,
       ? "slopkit/patches/" + fwKey.replace(".", "") + ".bin"
       : "slopkit/patches/" + (off.kpatch || fwKey.replace(".", "") + ".bin");
     const PAYLOAD_FILE = OWN_KERNEL_STAGE
-      ? (params.get("payload") || "goldhen_2.4b18.14.bin")
+      ? (params.get("payload") || "goldhen_2.4b19.bin")
       : off.payload || "payload.bin";
     const needPatch = OWN_KERNEL_STAGE ? [] : ["k_sysent_661", "k_jmp_rsi"].filter(
       (k) => off[k] === undefined,

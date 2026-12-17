@@ -4,6 +4,14 @@ Local host builds. The bundled GoldHEN payload version is listed per build; the
 site is a mirror of GamerHack's g2all loader with the local hardening on top.
 Detailed safety reasoning for each change lives in `STABILITY.md`.
 
+## 1.0.8 (2026-12-17)
+
+- GoldHEN payload updated to **v2.4b19** (official beta adding 6.00/6.02/6.20/6.50/6.51/6.70/14.04, Plugin Manager, Quick Menu entry, Auto GoToHome, TeeKay cheats net source). Source: `GoldHEN_v2.4b19.7z` at the repository root (7z sha256 `48ab279744d4cd28ff01c10ef4dc623a35ce7b65b196d6dd77c8470e4f8eb196`); payload published as `goldhen_2.4b19.bin` (324,984 bytes, sha256 `7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870`, entry 0x16ab). Every payload reference, size check (324,984) and cache manifest was renamed; `goldhen_2.4b18.13.bin` and `goldhen_2.4b18.14.bin` stay served for AppCache upgrades.
+- **Firmware 14.04 support**, cloned from the mansoor0x p1 host (which took it from saudid0s/1404hen): new `slopkit/chain_afunix.js`, `slopkit/stages/01_fire_bh.js` and `slopkit/stages/02_hen_def.js`, plus the `PS4["14.04"]` offsets row and the optional `hen_1404.bin` (?payload=hen). Paths and cache-buster specifiers were adapted to this host; the chain logic is byte-identical otherwise.
+- FW 14.04 routes through the launcher to `jb.js?v=22`, which hands it to the afunix chain before its afterglow WebKit primitive (core.js allows one primitive per page). The launcher injects the chain query defaults (`h1=1&repl=1&verbose=1&slots=5000000&primattempts=3`) into the hash before the module loads -- its `core.js` reads `slots` at import time -- and `core.js` now reads `slots`/`g` from the hash as upstream does. 14.03 still stops as unsupported; 14.01 still refuses cleanly.
+- Cache revisions: slopkit manifest 17 (adds `chain_afunix.js?v=1`, both stage files, `hen_1404.bin`), `jb.js?v=22`, `ps4_offsets.js?v=5`; the other four manifests bumped to revision 9 for the payload rename.
+- Validation: launcher 48/48 (adds 14.04 routing + query injection), Lapse 11/11, offsets coverage 75/75, cache continuity 18/18 (1.0.7 fixtures), server integrity 6/6, `server.py --check` 104/104, verify 104/104 served hashes and 111 manifest resources.
+
 ## 1.0.7 (2026-11-18)
 
 - Web loader synced with upstream GamerHack's current build: `jb.js` hands the kernel stage to the new `afterglow.js` (APM use-after-free, one stage per firmware), and `ps4_offsets.js` carries upstream's own tables.

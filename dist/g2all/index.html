@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>GoldHEN v2.4b18.14 Host by patnawa</title>
+<title>GoldHEN v2.4b19 Host by patnawa</title>
 <style>
 html{background:radial-gradient(130% 110% at 50% 0%,#1c2531 0%,#0e1319 55%,#06080c 100%);color:#e8edf4;text-align:center;overflow:hidden}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Segoe UI",Arial,"Noto Sans",sans-serif}
@@ -35,12 +35,12 @@ var cacheWaiting = false;
 function startHost() {
 if (hostStarted) return;
 if (!isPS4) {
-    msgs.innerHTML = "Open this host in the PS4 browser.<br>Supported firmware: 5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, and 14.00-14.02";
+    msgs.innerHTML = "Open this host in the PS4 browser.<br>Supported firmware: 5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, and 14.00-14.04";
 } else {
     var supported = fwNum == 5.05 || fwNum == 5.07 ||
         (fwNum >= 7.00 && fwNum <= 8.52) || (fwNum >= 9.00 && fwNum <= 9.60) ||
         (fwNum >= 10.00 && fwNum <= 11.02) || (fwNum >= 11.50 && fwNum <= 12.02) ||
-        (fwNum >= 12.50 && fwNum <= 13.00) || (fwNum >= 13.02 && fwNum <= 14.02);
+        (fwNum >= 12.50 && fwNum <= 13.00) || (fwNum >= 13.02 && fwNum <= 14.04 && fwNum != 14.03);
     if (!supported) {
         msgs.textContent = "Unsupported Firmware: " + fwVersion;
         return;
@@ -88,7 +88,7 @@ if (!isPS4) {
             window.location.replace("cache900.html");
         } else if (fwNum >= 10.00 && fwNum <= 11.02) {
             window.location.replace("cachecss.html");
-        } else if (fwNum >= 11.50 && fwNum <= 14.02) {
+        } else if (fwNum >= 11.50 && fwNum <= 14.04 && fwNum != 14.03) {
             window.location.replace("cacheslopkit.html");
         } else {
             document.addEventListener("DOMContentLoaded", () => {
@@ -156,10 +156,37 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
-        else if (fwNum >= 13.02 && fwNum <= 14.02) {
+        else if (fwNum >= 13.02 && fwNum <= 14.04 && fwNum != 14.03) {
+            /* FW 14.04 uses the afunix chain cloned from the mansoor0x p1 host.
+               Its core.js reads `slots` when the module is imported and the chain
+               expects h1=1, repl=1, verbose=1, slots=5000000, primattempts=3
+               (saudid0s/1404hen). Inject them before the module loads, staying in
+               the hash when there is no search string so AppCache still matches. */
+            if (fwNum === 14.04) {
+                var rawQ = location.search || location.hash.slice(1);
+                var pq = new URLSearchParams(rawQ);
+                var pl = pq.get("payload");
+                if (pl === "hen" || pl === "goldhen") window.selectedPayload = pl;
+                var q14 = new URLSearchParams(rawQ);
+                q14.delete("webhook");
+                q14.delete("webhook_ck");
+                if (!q14.has("h1")) q14.set("h1", "1");
+                if (!q14.has("repl")) q14.set("repl", "1");
+                if (!q14.has("verbose")) q14.set("verbose", "1");
+                if (!q14.has("slots")) q14.set("slots", "5000000");
+                if (!q14.has("primattempts")) q14.set("primattempts", "3");
+                var qs14 = q14.toString();
+                window.__gr1404Query = qs14;
+                try {
+                    history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + qs14);
+                } catch (e14) { window.__gr1404ReplaceErr = String((e14 && e14.message) || e14); }
+                if (!location.search && location.hash !== "#" + qs14) {
+                    try { location.hash = qs14; } catch (e15) {}
+                }
+            }
             var script = document.createElement('script');
             script.type = 'module';
-            script.src = "slopkit/jb.js?v=21";
+            script.src = "slopkit/jb.js?v=22";
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
@@ -175,10 +202,10 @@ if (document.readyState === "loading") {
 </script>
 <div class="card">
 <div class="brand">PlayStation 4 - Local Host</div>
-<h1 class="title">GoldHEN v2.4b18.14</h1>
+<h1 class="title">GoldHEN v2.4b19</h1>
 <p class="sub">Host by patnawa</p>
-<div><span class="chip">Host build 1.0.7</span><span class="chip" id="revchip" style="display:none;">Site revision</span></div>
-<h1 id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</h1>
+<div><span class="chip">Host build 1.0.8</span><span class="chip" id="revchip" style="display:none;">Site revision</span></div>
+<h1 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h1>
 <hr class="rule">
 <p class="credits">Special thanks to <a href="https://twitter.com/_AlAzif">@_AlAzif</a>, ChendoChap, <a href="https://x.com/Kameleonre_">@Kameleonre_</a>, SiSTR0 and Abc.<br>Original host by <a href="https://gamerhack.github.io/g2all/">GamerHack</a> - hosted by patnawa.</p>
 </div>
@@ -189,7 +216,7 @@ if (document.readyState === "loading") {
         var name = null;
         try {
             if (typeof fwNum === "number" && typeof isPS4 !== "undefined" && isPS4) {
-                name = fwNum >= 11.50 && fwNum <= 14.02 ? "slopkit.manifest"
+                name = fwNum >= 11.50 && fwNum <= 14.04 && fwNum != 14.03 ? "slopkit.manifest"
                     : fwNum >= 10.00 && fwNum <= 11.02 ? "css.manifest"
                     : fwNum >= 9.00 && fwNum <= 9.60 ? "900.manifest"
                     : fwNum >= 7.00 && fwNum <= 8.52 ? "700.manifest"

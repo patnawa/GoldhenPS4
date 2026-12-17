@@ -1,70 +1,70 @@
 {
-  "revision": "goldhen-2.4b18.14-afterglow-1402-loader",
+  "revision": "goldhen-2.4b19-b19-afunix-1404-loader",
   "files": [
     {
       "path": "g2all/505.manifest",
-      "bytes": 166,
-      "sha256": "8957ebda54c8af3ec0da1cddf842a2fe3a9a329167bb6bea86f813d635c46336"
+      "bytes": 160,
+      "sha256": "0f2bf9bbdccf5e902f81380791848e0d2f1aa310ebad758136baa67483f310aa"
     },
     {
       "path": "g2all/505/exploit.js",
-      "bytes": 886393,
-      "sha256": "edd843f793df71bdecb28a1db1714e5eadf0a681a5f56f6ad798988ad32842a3"
+      "bytes": 886387,
+      "sha256": "4379302781a5342fb45e144a1666b6bded856e7897d0c2978083b6bb4bbcbb8d"
     },
     {
       "path": "g2all/700.manifest",
-      "bytes": 613,
-      "sha256": "915379877224e2c37921ad4b8bb9a25133a26e4ef791a4a09adca950bacc575c"
+      "bytes": 607,
+      "sha256": "e596b74c5a00f95b6fe11a8d04a3afdd87011fd919603edb8409a568ce11cfd9"
     },
     {
       "path": "g2all/700/lapse.js",
-      "bytes": 56892,
-      "sha256": "7669d04bce7cfbe6ff7170621fe21b24954647d027f82e345f3e6b14c2f641a5"
+      "bytes": 56886,
+      "sha256": "4fd24f7227e927312e5298a81206859db1cb56b10674a9d83bb57c4d34c96a13"
     },
     {
       "path": "g2all/900.manifest",
-      "bytes": 537,
-      "sha256": "c1f5255a8661688bd16824d9fcb12ffe71caa3133556806a6a6a22d9b34b1b73"
+      "bytes": 531,
+      "sha256": "dc812bce1455f4e5b2abce3af84020db04fb108e6eaf99d13128b370397ca235"
     },
     {
       "path": "g2all/900/lapse.js",
-      "bytes": 58113,
-      "sha256": "af006cfd51b8f99aa1bab9feda33e9db64e9d63ade118cb680b65c9f36ceda8f"
+      "bytes": 58107,
+      "sha256": "a26171f09848e20eb10ff44476e67ac2f69944d0e4fa8fbb831c4230e1518209"
     },
     {
       "path": "g2all/cache505.html",
-      "bytes": 3719,
-      "sha256": "6a13e82d7d6ddebb727f38126a509d1535be7749a685794cc4833c7cd2654972"
+      "bytes": 3713,
+      "sha256": "401dba60528023f9dac2f25fbf75beb5eb3b20032844d60202ba2654308c3529"
     },
     {
       "path": "g2all/cache700.html",
-      "bytes": 3719,
-      "sha256": "56dcb455ed618ac9f07bdd8df8712aba4263c2badc285af652203ea84c229973"
+      "bytes": 3713,
+      "sha256": "8e1d70676f2d68aab7ea14015a7d78f3ec554664f71f8e53be0bf26d3c5233ea"
     },
     {
       "path": "g2all/cache900.html",
-      "bytes": 3719,
-      "sha256": "dc477cf612e9eed7298f8bc0f124b59dd35d18aabe19338a2d29617be4b74010"
+      "bytes": 3713,
+      "sha256": "a47d4d8dae8e28d9e70bfd33dcfc6ee257d0f86e849106d92ebd50f45eaf39e3"
     },
     {
       "path": "g2all/cachecss.html",
-      "bytes": 3719,
-      "sha256": "3ac991a7cf01212ada8d9c6b7196795125284c5185313814f1feafa3057ac309"
+      "bytes": 3713,
+      "sha256": "96c297bb556c04fa3d29fc968d9f4d27bcf359414d4fc74bcfc358cc5f2da9ee"
     },
     {
       "path": "g2all/cacheslopkit.html",
-      "bytes": 3727,
-      "sha256": "99f8e32007fb98b2a9eb2029894ef02574c8c0088a1f6118a3679fccb159d6ac"
+      "bytes": 3721,
+      "sha256": "ac7d464d75594b5b5afa620b956dbf879aef08f2ad256dcb722753270cf7008f"
     },
     {
       "path": "g2all/css.manifest",
-      "bytes": 385,
-      "sha256": "08120dce37d6b8d4643c63dea70671e60d192f920727b880787cd0d5b8f77358"
+      "bytes": 379,
+      "sha256": "0a9e5720f917005efcae48d0a7904eb56e5fc8b2af86108440dfeb054eb661bf"
     },
     {
       "path": "g2all/css/main.js",
-      "bytes": 3178,
-      "sha256": "5f447e651f5ce8f20ecb0dbd2d5917da9f45818d09f8b5dc78366275b3e0370d"
+      "bytes": 3172,
+      "sha256": "389e22f31ae86d253e7c090ade23999ee628744cd31b9b9077ed13e20e3b726a"
     },
     {
       "path": "g2all/goldhen_2.4b18.14.bin",
@@ -73,38 +73,53 @@
     },
     {
       "path": "g2all/index.html",
-      "bytes": 10203,
-      "sha256": "b1d06f265dac711d47d0b171df83d65256ffeb4545ae358bfa24e6b1b9b8da39"
+      "bytes": 11908,
+      "sha256": "20e5f5a30731465d77591b8da799901bd32adecf97a3566f936d4e4a98c7b948"
     },
     {
       "path": "g2all/slopkit.manifest",
-      "bytes": 676,
-      "sha256": "ca06ed23b34ad77272a86c5a248364a81d366664fb592abb4d46ad2ae0267944"
+      "bytes": 794,
+      "sha256": "25de5161a5a87aa29331c79ece751f8a6635f55656a6159df2a60d59f2c4bb6f"
+    },
+    {
+      "path": "g2all/slopkit/afterglow.js",
+      "bytes": 100542,
+      "sha256": "bf03c4678e1181ee06122803791f23451dc93274511d2d082af46fa99629c14f"
+    },
+    {
+      "path": "g2all/slopkit/chain_afunix.js",
+      "bytes": 1253057,
+      "sha256": "ec05e5d8d53fb6acb058b6f158ee2fa3e8aa56042c1e2d99cc6ff69ac84ebc4a"
     },
     {
       "path": "g2all/slopkit/chain_lapse.js",
-      "bytes": 218242,
-      "sha256": "b41e3776f4b607315fdcf03e113896361e20cba3b922aec2eba5b3a3f1394c12"
+      "bytes": 218230,
+      "sha256": "73055d0ea71f0a2830582aa0cd820442d8491253c63b337c81b24e9721628cce"
     },
     {
       "path": "g2all/slopkit/chain_poops.js",
-      "bytes": 136002,
-      "sha256": "11bfbc34029f553ffc0aa3cba7d81d2e21978cce12b454363a7f82013a8912c8"
+      "bytes": 135996,
+      "sha256": "0bb96efd1717c2f7508bd8bc50c69aefcb6abbfe2b5929acbd4c15847a32bb48"
     },
     {
       "path": "g2all/slopkit/core.js",
-      "bytes": 43640,
-      "sha256": "651ec0b937a4afda00832293cd390619f57601851c584cff0ec0226c612cd129"
+      "bytes": 43692,
+      "sha256": "30108169f079c0eae2b590b30f55c25b4ecac70c9b49343242cebce5ea20cdc9"
     },
     {
       "path": "g2all/slopkit/jb.js",
-      "bytes": 31566,
-      "sha256": "08cab4eeba31eabce4f86eac11abd71778639fee3940b55f1d875982f3841aa6"
+      "bytes": 33799,
+      "sha256": "404b5d2b7e94fa0e6066a17c90c2956077aa63f3a06a3b524a2a64cac99dd301"
     },
     {
       "path": "g2all/slopkit/ps4_offsets.js",
-      "bytes": 17794,
-      "sha256": "ee6547d48ed936c30b2a26d0dfbd5274db4e4349e5ca255105650c5303abc4c7"
+      "bytes": 19633,
+      "sha256": "99c556f4a14d530c45cd494ecfb54286ea0e945f44674fd85c6f1a1a0a7b460d"
+    },
+    {
+      "path": "g2all/slopkit/stages/02_hen_def.js",
+      "bytes": 13555,
+      "sha256": "8b7ba12bbe5a7939e5cbb53da4701dd746a59cf57b24810b41676c9fd48885b4"
     }
   ]
 }

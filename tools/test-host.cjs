@@ -21,8 +21,11 @@ function run({firmware = '9.00', status = 1, appCache = true, ready = false,
     createElement: () => ({}),
     head: {appendChild: script => scripts.push(script)},
   };
+  const historyUrls = [];
+  const location = {replace: url => redirects.push(url), search: '', hash: '', pathname: '/g2all/index.html'};
   const context = {document, navigator: {userAgent: firmware ? `Mozilla/5.0 (PlayStation 4 ${firmware})` : 'Chrome'},
-    location: {replace: url => redirects.push(url)}, setTimeout: fn => fn()};
+    location, history: {replaceState: (state, title, url) => historyUrls.push(url)},
+    URLSearchParams, setTimeout: fn => fn()};
   context.window = context;
   if (appCache) context.applicationCache = {status, addEventListener(name, callback) {
     (cacheListeners[name] ||= []).push(callback);
@@ -36,7 +39,7 @@ function run({firmware = '9.00', status = 1, appCache = true, ready = false,
   }
   vm.createContext(context);
   vm.runInContext(source, context, {timeout: 1000});
-  return {scripts, redirects, message, context,
+  return {scripts, redirects, message, context, location, historyUrls,
     cacheEvent(name, status) { context.applicationCache.status = status;
       for (const callback of cacheListeners[name] || []) callback(); },
     ready() { ready = true; context.msgs = message; document.readyState = 'complete';
@@ -117,16 +120,34 @@ const tests = [
     ['8.52','700/alert.js'],['9.00','900/alert.js'],['9.60','900/alert.js'],
     ['10.00','css/main.js'],['11.02','css/main.js'],['11.50','slopkit/chain_lapse.js'],
     ['12.02','slopkit/chain_lapse.js'],['12.50','slopkit/chain_poops.js'],
-    ['13.00','slopkit/chain_poops.js'],['13.02','slopkit/jb.js?v=21'],
-    ['13.52','slopkit/jb.js?v=21'],['14.00','slopkit/jb.js?v=21'],
-    ['14.01','slopkit/jb.js?v=21'],['14.02','slopkit/jb.js?v=21']].map(([firmware, src]) => [firmware + ' preserves its entry script', () => {
+    ['13.00','slopkit/chain_poops.js'],['13.02','slopkit/jb.js?v=22'],
+    ['13.52','slopkit/jb.js?v=22'],['14.00','slopkit/jb.js?v=22'],
+    ['14.01','slopkit/jb.js?v=22'],['14.02','slopkit/jb.js?v=22'],['14.04','slopkit/jb.js?v=22']].map(([firmware, src]) => [firmware + ' preserves its entry script', () => {
       const host = run({firmware}); host.ready();
       assert.equal(host.scripts.length, 1); assert.equal(host.scripts[0].src, src);
     }]),
-  ['SlopKit manifest caches the afterglow kernel stage and every FW 14 patch blob', () => {
+  ['14.04 injects the afunix chain query defaults before the module loads', () => {
+    const host = run({firmware: '14.04'}); host.ready();
+    assert.equal(host.scripts.length, 1); assert.equal(host.scripts[0].src, 'slopkit/jb.js?v=22');
+    assert.ok(host.historyUrls.length >= 1, 'replaceState called');
+    const q = new URLSearchParams(host.historyUrls[0].split('#')[1] || host.historyUrls[0].split('?')[1]);
+    assert.equal(q.get('h1'), '1'); assert.equal(q.get('repl'), '1');
+    assert.equal(q.get('verbose'), '1'); assert.equal(q.get('slots'), '5000000');
+    assert.equal(q.get('primattempts'), '3');
+  }],
+  ['14.01 and 14.02 do not get the 14.04 query injection', () => {
+    for (const firmware of ['14.01', '14.02']) {
+      const host = run({firmware}); host.ready();
+      assert.equal(host.historyUrls.length, 0, firmware + ' should not rewrite its query');
+      assert.equal(host.scripts[0].src, 'slopkit/jb.js?v=22');
+    }
+  }],
+  ['SlopKit manifest caches the afterglow kernel stage, the 14.04 afunix chain and every FW 14 patch blob', () => {
     const m = fs.readFileSync(path.join(__dirname, '../dist/g2all/slopkit.manifest'), 'utf8');
     for (const need of ['slopkit\\afterglow.js', 'slopkit\\patches\\1400.bin',
-      'slopkit\\patches\\1402.bin', 'slopkit\\ps4_offsets.js?v=4', 'slopkit\\jb.js?v=21']) {
+      'slopkit\\patches\\1402.bin', 'slopkit\\ps4_offsets.js?v=5', 'slopkit\\jb.js?v=22',
+      'slopkit\\chain_afunix.js?v=1', 'slopkit\\stages\\01_fire_bh.js',
+      'slopkit\\stages\\02_hen_def.js', 'goldhen_2.4b19.bin']) {
       assert.ok(m.includes(need), need + ' missing from slopkit.manifest');
     }
   }],
