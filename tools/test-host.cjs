@@ -126,6 +126,10 @@ const tests = [
       const host = run({firmware}); host.ready();
       assert.equal(host.scripts.length, 1); assert.equal(host.scripts[0].src, src);
     }]),
+  ['Front page lists the supported firmware, including 14.04', () => {
+    assert.match(html, /class="fw">Supported firmware:[^<]*14\.00, 14\.02, 14\.04/);
+    assert.match(html, /Supported firmware:[^<"]*14\.04/);
+  }],
   ['14.04 injects the afunix chain query defaults before the module loads', () => {
     const host = run({firmware: '14.04'}); host.ready();
     assert.equal(host.scripts.length, 1); assert.equal(host.scripts[0].src, 'slopkit/jb.js?v=22');
@@ -134,6 +138,16 @@ const tests = [
     assert.equal(q.get('h1'), '1'); assert.equal(q.get('repl'), '1');
     assert.equal(q.get('verbose'), '1'); assert.equal(q.get('slots'), '5000000');
     assert.equal(q.get('primattempts'), '3');
+  }],
+  ['14.04 refuses to relaunch when the last attempt left the kernel patched', () => {
+    const host = run({firmware: '14.04', dirtySession: true}); host.ready();
+    assert.equal(host.scripts.length, 0);
+    assert.match(host.message.innerHTML, /power the ps4 off/i);
+  }],
+  ['14.04 clean session (no dirty marker) still launches jb.js?v=22', () => {
+    const host = run({firmware: '14.04', dirtySession: false, loadedSession: false}); host.ready();
+    assert.equal(host.scripts.length, 1);
+    assert.equal(host.scripts[0].src, 'slopkit/jb.js?v=22');
   }],
   ['14.01 and 14.02 do not get the 14.04 query injection', () => {
     for (const firmware of ['14.01', '14.02']) {

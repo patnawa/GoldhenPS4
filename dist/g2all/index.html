@@ -14,6 +14,7 @@ h1.title{font-size:30px;margin:0 0 2px;color:#fff;text-shadow:none}
 .chip{display:inline-block;margin-bottom:26px;font-size:13px;color:#cfe2ff;background:rgba(56,92,160,.35);border:1px solid rgba(140,180,255,.35);border-radius:999px;padding:5px 16px}
 h1#msgs{font-size:21px;font-weight:500;line-height:1.6;min-height:96px;margin:0 0 26px;color:#eaf2ff;word-wrap:break-word}
 .rule{height:1px;border:0;margin:0 0 16px;background:linear-gradient(90deg,rgba(140,180,255,0),rgba(140,180,255,.35),rgba(140,180,255,0))}
+.fw{font-size:13px;color:#a9c3e6;line-height:1.8;margin:0 0 18px}
 .credits{font-size:13px;color:#9fb0c5;line-height:1.9;margin:0}
 .credits a{color:#6ea8ff;text-decoration:none}
 </style>
@@ -35,7 +36,7 @@ var cacheWaiting = false;
 function startHost() {
 if (hostStarted) return;
 if (!isPS4) {
-    msgs.innerHTML = "Open this host in the PS4 browser.<br>Supported firmware: 5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, and 14.00-14.04";
+    msgs.innerHTML = "Open this host in the PS4 browser.<br>Supported firmware: 5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, 14.00, 14.02, 14.04. Payload: GoldHEN v2.4b19";
 } else {
     var supported = fwNum == 5.05 || fwNum == 5.07 ||
         (fwNum >= 7.00 && fwNum <= 8.52) || (fwNum >= 9.00 && fwNum <= 9.60) ||
@@ -163,6 +164,17 @@ if (!isPS4) {
                (saudid0s/1404hen). Inject them before the module loads, staying in
                the hash when there is no search string so AppCache still matches. */
             if (fwNum === 14.04) {
+                /* A failed 14.04 attempt after the kernel stage ran leaves the
+                   kernel patched. Re-running on top of it is what used to
+                   risk a bad write, so ask for a power cycle first. */
+                var dirty1404 = null;
+                try { dirty1404 = sessionStorage.getItem("goldhen-console-dirty"); } catch (eS14) { }
+                if (dirty1404) {
+                    msgs.innerHTML = "The last 14.04 attempt left the kernel patched. "
+                        + "<span style=\"color: red;\">Power the PS4 off, then back on</span>, "
+                        + "and re-open the browser.";
+                    return;
+                }
                 var rawQ = location.search || location.hash.slice(1);
                 var pq = new URLSearchParams(rawQ);
                 var pl = pq.get("payload");
@@ -204,6 +216,7 @@ if (document.readyState === "loading") {
 <div class="brand">PlayStation 4 - Local Host</div>
 <h1 class="title">GoldHEN v2.4b19</h1>
 <p class="sub">Host by patnawa</p>
+<p class="fw">Supported firmware: 5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, 14.00, 14.02, 14.04 &middot; GoldHEN v2.4b19</p>
 <div><span class="chip">Host build 1.0.8</span><span class="chip" id="revchip" style="display:none;">Site revision</span></div>
 <h1 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h1>
 <hr class="rule">

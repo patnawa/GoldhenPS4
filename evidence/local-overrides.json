@@ -8,8 +8,8 @@
     },
     {
       "path": "g2all/505/exploit.js",
-      "bytes": 886387,
-      "sha256": "4379302781a5342fb45e144a1666b6bded856e7897d0c2978083b6bb4bbcbb8d"
+      "bytes": 886432,
+      "sha256": "a589f9acff423c727c779a88f328f4fe8684c398fcd5d7d4e08662b8acb0ca70"
     },
     {
       "path": "g2all/700.manifest",
@@ -18,8 +18,8 @@
     },
     {
       "path": "g2all/700/lapse.js",
-      "bytes": 56886,
-      "sha256": "4fd24f7227e927312e5298a81206859db1cb56b10674a9d83bb57c4d34c96a13"
+      "bytes": 56931,
+      "sha256": "f50c8faee2202c3b6c942b224b795f1e39347e3326d15f6d75ee712c2cc8718d"
     },
     {
       "path": "g2all/900.manifest",
@@ -28,8 +28,8 @@
     },
     {
       "path": "g2all/900/lapse.js",
-      "bytes": 58107,
-      "sha256": "a26171f09848e20eb10ff44476e67ac2f69944d0e4fa8fbb831c4230e1518209"
+      "bytes": 58152,
+      "sha256": "96e437f84998d8a6d93d359f6bfe2bda8232ae7f56e20d3b9a72e02d164b1468"
     },
     {
       "path": "g2all/cache505.html",
@@ -63,8 +63,8 @@
     },
     {
       "path": "g2all/css/main.js",
-      "bytes": 3172,
-      "sha256": "389e22f31ae86d253e7c090ade23999ee628744cd31b9b9077ed13e20e3b726a"
+      "bytes": 3217,
+      "sha256": "06ee62d22027b988ef84fdec072b5c23fd05b9c5bd56d354a7b1af4cab9df59d"
     },
     {
       "path": "g2all/goldhen_2.4b18.14.bin",
@@ -73,8 +73,8 @@
     },
     {
       "path": "g2all/index.html",
-      "bytes": 11908,
-      "sha256": "20e5f5a30731465d77591b8da799901bd32adecf97a3566f936d4e4a98c7b948"
+      "bytes": 12858,
+      "sha256": "3a8a659f3945b27d7b7d54adcdd5c229c39b6e20c2057b4dc67e7ede7d0630b3"
     },
     {
       "path": "g2all/slopkit.manifest",
@@ -98,8 +98,8 @@
     },
     {
       "path": "g2all/slopkit/chain_poops.js",
-      "bytes": 135996,
-      "sha256": "0bb96efd1717c2f7508bd8bc50c69aefcb6abbfe2b5929acbd4c15847a32bb48"
+      "bytes": 136041,
+      "sha256": "daef346cf826d65c4c9db2a1cadb08a35a4ec2bbb2f9f68549304a2f7456a50a"
     },
     {
       "path": "g2all/slopkit/core.js",
@@ -108,8 +108,8 @@
     },
     {
       "path": "g2all/slopkit/jb.js",
-      "bytes": 33799,
-      "sha256": "404b5d2b7e94fa0e6066a17c90c2956077aa63f3a06a3b524a2a64cac99dd301"
+      "bytes": 34391,
+      "sha256": "c7356e1fa5a3d69be540bec0e0b22053fcc4129dead7a806439b971202acbaaf"
     },
     {
       "path": "g2all/slopkit/ps4_offsets.js",

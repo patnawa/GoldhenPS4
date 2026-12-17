@@ -111,7 +111,7 @@ async function doJb() {
       load_bin(bin_u8);
     }
 
-    msgs.innerHTML = "GoldHEN v2.4b19 Loaded ...";
+    msgs.innerHTML = "GoldHEN v2.4b19 Loaded ... Now Close The Browser, Then Use The Console.";
     logger.info("===END===");
   } catch (e) {
     msgs.innerHTML = "Failed to Load! Restart Your Console ...";

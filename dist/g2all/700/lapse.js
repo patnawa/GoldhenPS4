@@ -1884,7 +1884,7 @@ kexploit().then(() => {
     setTimeout(() => {
         try {
             runPayload("./goldhen_2.4b19.bin");
-            msgs.innerHTML = "GoldHEN v2.4b19 Loaded ...";
+            msgs.innerHTML = "GoldHEN v2.4b19 Loaded ... Now Close The Browser, Then Use The Console.";
         } catch (e) {
             hostFail();
         }

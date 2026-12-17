@@ -32,7 +32,9 @@ const params = new URLSearchParams(location.search);
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN v2.4b19 Loaded ...";
+  /* The exploit page must not sit in the foreground at power-off: the system
+     then kills WebKit mid-shutdown, the flashing-white hang on PS4 Pro. */
+  if (m) m.innerHTML = "GoldHEN v2.4b19 Loaded ... Now Close The Browser, Then Use The Console.";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
@@ -494,9 +496,16 @@ let mainMf = null,
       }
       window.__finishUI = function (ok) {
         finishUI(!!ok, true);
-        if (ok) {
-          try { sessionStorage.setItem(SESSION_DONE_KEY, "1"); } catch (e) {}
-        }
+        try {
+          if (ok) {
+            sessionStorage.setItem(SESSION_DONE_KEY, "1");
+            sessionStorage.removeItem("goldhen-console-dirty");
+          } else if (window.__SR || window.__SR_SAFE === false) {
+            /* The kernel stage ran but the run did not finish: leave a marker
+               so the launcher asks for a power cycle instead of re-patching. */
+            sessionStorage.setItem("goldhen-console-dirty", String(Date.now()));
+          }
+        } catch (e) {}
         try { history.replaceState(null, "", "index.html"); } catch (e) {}
       };
       endWatchdog();
